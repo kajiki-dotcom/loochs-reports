@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loohcs志塾｜技術対応レポート 2026-06-19</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500;700;900&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy: #004661;
+      --navy-dark: #1b455f;
+      --teal: #009eaa;
+      --teal-light: #d0e8eb;
+      --red: #c0392b;
+      --orange: #e67e22;
+      --green: #27ae60;
+      --text: #1a1a1a;
+      --text-muted: #888;
+      --bg: #f5f8f9;
+    }
+
+    body {
+      font-family: 'Zen Kaku Gothic New', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 15px;
+    }
+
+    .header { background: var(--navy-dark); color: white; padding: 0; }
+    .header-top {
+      background: var(--navy);
+      padding: 14px 32px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .header-logo {
+      font-family: 'Zen Old Mincho', serif;
+      font-size: 18px; font-weight: 700; color: white; letter-spacing: 0.05em;
+    }
+    .header-logo span {
+      font-size: 13px; color: rgba(255,255,255,0.65);
+      margin-left: 10px; font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 400;
+    }
+    .header-body { padding: 36px 32px 32px; max-width: 840px; margin: 0 auto; }
+    .header-label {
+      display: inline-block; font-size: 11px; letter-spacing: 0.15em;
+      background: var(--teal); color: white; border-radius: 2px;
+      padding: 3px 10px; margin-bottom: 14px; font-weight: 700;
+    }
+    .header h1 {
+      font-family: 'Zen Old Mincho', serif;
+      font-size: 24px; font-weight: 700; color: white; line-height: 1.4; margin-bottom: 8px;
+    }
+    .header-date { font-size: 13px; color: rgba(255,255,255,0.6); }
+
+    .main { max-width: 840px; margin: 0 auto; padding: 40px 32px 80px; }
+
+    .section { margin-bottom: 44px; }
+    .section-title {
+      font-family: 'Zen Old Mincho', serif;
+      font-size: 14px; font-weight: 700; color: var(--navy);
+      letter-spacing: 0.1em; border-left: 4px solid var(--teal);
+      padding-left: 12px; margin-bottom: 20px;
+    }
+
+    .kpi-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .kpi-card {
+      background: white; border: 1px solid var(--teal-light);
+      border-radius: 8px; padding: 22px 20px; text-align: center;
+    }
+    .kpi-card.active { border-color: var(--teal); background: linear-gradient(135deg, #e6f7f8, #f5fcfc); }
+    .kpi-card.warn-card { border-color: #ffe082; background: #fffdf0; }
+    .kpi-label { font-size: 12px; color: var(--text-muted); font-weight: 700; letter-spacing: 0.05em; margin-bottom: 8px; }
+    .kpi-value { font-family: 'Zen Old Mincho', serif; font-size: 32px; font-weight: 900; color: var(--navy); line-height: 1; }
+    .kpi-card.active .kpi-value { color: var(--teal); }
+    .kpi-card.warn-card .kpi-value { color: var(--orange); }
+    .kpi-unit { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+    .kpi-badge {
+      display: inline-block; margin-top: 10px; font-size: 11px; font-weight: 700;
+      border-radius: 99px; padding: 3px 12px; background: var(--teal); color: white;
+    }
+    .kpi-badge.gray { background: #bbb; }
+    .kpi-badge.orange { background: var(--orange); }
+
+    .status-card {
+      background: white; border: 1px solid var(--teal-light);
+      border-radius: 8px; padding: 24px 28px; margin-bottom: 14px;
+    }
+    .status-card.highlight { background: linear-gradient(135deg, #e6f7f8 0%, #f0fbfb 100%); border-color: var(--teal); }
+    .status-card h3 { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .status-card p { font-size: 14px; color: #444; }
+
+    .done-list { background: white; border: 1px solid var(--teal-light); border-radius: 8px; overflow: hidden; }
+    .done-item { display: flex; align-items: flex-start; gap: 14px; padding: 18px 22px; border-bottom: 1px solid #f0f0f0; }
+    .done-item:last-child { border-bottom: none; }
+    .done-icon {
+      width: 22px; height: 22px; background: #e6f7f8; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .done-icon.orange { background: #fef3e2; }
+    .done-icon svg { width: 11px; height: 11px; }
+    .done-text strong { display: block; font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+    .done-text span { font-size: 13px; color: #555; }
+
+    .steps-card {
+      background: white; border: 1px solid var(--teal-light);
+      border-radius: 8px; padding: 24px 28px; margin-bottom: 14px;
+    }
+    .steps-card h3 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px solid var(--teal-light); }
+    .step { display: flex; gap: 14px; margin-bottom: 16px; }
+    .step:last-child { margin-bottom: 0; }
+    .step-num {
+      width: 26px; height: 26px; background: var(--navy); color: white;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700; flex-shrink: 0; margin-top: 1px;
+    }
+    .step-num.orange { background: var(--orange); }
+    .step-body strong { display: block; font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+    .step-body p { font-size: 13px; color: #666; }
+
+    .notice {
+      background: #e8f6f7; border: 1px solid var(--teal-light);
+      border-left: 4px solid var(--teal); border-radius: 4px;
+      padding: 14px 18px; margin-top: 14px;
+    }
+    .notice p { font-size: 13px; color: #2a5a60; line-height: 1.65; }
+    .notice p + p { margin-top: 6px; }
+
+    .warn {
+      background: #fff8e1; border: 1px solid #ffe082;
+      border-left: 4px solid #f9a825; border-radius: 4px;
+      padding: 14px 18px; margin-top: 14px;
+    }
+    .warn p { font-size: 13px; color: #5a4000; line-height: 1.65; }
+    .warn p + p { margin-top: 6px; }
+
+    .code-block {
+      background: #1e2d3d; color: #a8d5e2; border-radius: 6px;
+      padding: 16px 20px; font-family: 'SF Mono', 'Consolas', monospace;
+      font-size: 12px; line-height: 1.6; overflow-x: auto; margin-top: 12px;
+    }
+    .code-block .label { color: #7ec8c8; font-size: 10px; letter-spacing: 0.1em; margin-bottom: 6px; display: block; }
+    .code-block .val { color: #f0c27f; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { background: var(--navy); color: white; padding: 10px 14px; text-align: left; font-weight: 700; font-size: 12px; letter-spacing: 0.05em; }
+    td { padding: 10px 14px; border-bottom: 1px solid #eee; color: #333; }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: #f9fafa; }
+    .badge {
+      display: inline-block; font-size: 10px; font-weight: 700;
+      border-radius: 99px; padding: 2px 10px;
+    }
+    .badge-green { background: #d4edda; color: #155724; }
+    .badge-orange { background: #ffeeba; color: #856404; }
+    .badge-gray { background: #e2e3e5; color: #555; }
+
+    .footer { background: var(--navy-dark); color: rgba(255,255,255,0.5); text-align: center; padding: 24px; font-size: 12px; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div class="header-logo">Loohcs志塾 <span>× Caico</span></div>
+  </div>
+  <div class="header-body">
+    <div class="header-label">TECHNICAL REPORT</div>
+    <h1>Salesforce システム対応レポート<br>2026年6月19日</h1>
+    <div class="header-date">報告日：2026-06-19　／　担当：梶木（Caico）</div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- サマリ -->
+  <div class="section">
+    <div class="section-title">本日の対応サマリ</div>
+    <div class="done-list">
+      <div class="done-item">
+        <div class="done-icon orange">
+          <svg viewBox="0 0 12 12" fill="none"><path d="M6 1v5l3 2" stroke="#e67e22" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="done-text">
+          <strong>① DKIM鍵の作成（Salesforce側完了・DNS設定待ち）</strong>
+          <span>Salesforceから届いたメール送信ドメイン検証の要請に対応。loohcs.co.jp のDKIM鍵を作成し、クライアントへDNS設定依頼を送付。</span>
+        </div>
+      </div>
+      <div class="done-item">
+        <div class="done-icon">
+          <svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5l3 3 5-6" stroke="#009eaa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="done-text">
+          <strong>② メルマガ対象フラグ（Mailmaga_Target__c）ロジック更新・即時反映</strong>
+          <span>学年空リードへの対応追加 ＋ 年度ベース（3月またぎ）ロジックへ変更。対象件数 1,922件 → 2,398件（+476件）。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DKIM -->
+  <div class="section">
+    <div class="section-title">① メール送信ドメイン認証（DKIM設定）</div>
+
+    <div class="status-card highlight">
+      <h3>背景・なぜ必要か</h3>
+      <p>Salesforceより「メール送信ドメインの所有権検証」が必須要件として通知されました。<strong>2026年6月29日以降、未検証ドメインからのメール送信元アドレスが自動的に書き換わる</strong>仕様変更が予定されており、対応しない場合は配信メールの差出人が <code style="font-size:12px;background:#ddf0f2;padding:2px 6px;border-radius:3px;">email@xxx.sfcustomeremail.com</code> に変わってしまいます。</p>
+    </div>
+
+    <div class="steps-card" style="margin-top:14px;">
+      <h3>Salesforce側の設定（完了）</h3>
+      <div class="step">
+        <div class="step-num">✓</div>
+        <div class="step-body">
+          <strong>DKIM鍵の作成</strong>
+          <p>設定 → DKIM鍵 にて loohcs.co.jp のDKIM鍵（2048bit）を作成。セレクター sf1 / sf2 で設定済み。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">✓</div>
+        <div class="step-body">
+          <strong>CNAMEレコードの生成・送付</strong>
+          <p>Salesforceが生成した2件のCNAMEレコードをクライアントへ送付。DNS担当者へ追加依頼中。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="steps-card">
+      <h3>クライアント様への作業依頼（残タスク）</h3>
+      <div class="step">
+        <div class="step-num orange">!</div>
+        <div class="step-body">
+          <strong>loohcs.co.jp のDNS管理画面でCNAMEレコードを2件追加</strong>
+          <p>お名前.com・ムームードメイン等のDNS設定画面で、下記2件を「CNAMEレコード」として追加してください。</p>
+        </div>
+      </div>
+      <div class="code-block">
+        <span class="label">① CNAME レコード</span>
+        ホスト名: <span class="val">sf1._domainkey.loohcs.co.jp</span><br>
+        　　　値: <span class="val">sf1.hocgy1.custdkim.salesforce.com.</span>
+        <br><br>
+        <span class="label">② 代替 CNAME レコード</span>
+        ホスト名: <span class="val">sf2._domainkey.loohcs.co.jp</span><br>
+        　　　値: <span class="val">sf2.5gtzab.custdkim.salesforce.com.</span>
+      </div>
+      <div class="warn">
+        <p><strong>期限：2026年6月29日（月）</strong><br>
+        この日以降、DNS設定が未完了の場合、Salesforceからのメール送信元アドレスが自動変更されます。追加完了後にご連絡いただければ弊社側で反映を確認します。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mailmaga_Target__c -->
+  <div class="section">
+    <div class="section-title">② メルマガ対象フラグ ロジック更新</div>
+
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-label">更新前（旧ロジック）</div>
+        <div class="kpi-value">1,922</div>
+        <div class="kpi-unit">件</div>
+        <div class="kpi-badge gray">ADDMONTHS方式</div>
+      </div>
+      <div class="kpi-card active">
+        <div class="kpi-label">更新後（新ロジック）</div>
+        <div class="kpi-value">2,398</div>
+        <div class="kpi-unit">件</div>
+        <div class="kpi-badge">3月またぎ方式</div>
+      </div>
+      <div class="kpi-card active">
+        <div class="kpi-label">増加分</div>
+        <div class="kpi-value">+476</div>
+        <div class="kpi-unit">件</div>
+        <div class="kpi-badge">学年空127件含む</div>
+      </div>
+    </div>
+
+    <div class="status-card highlight" style="margin-top:14px;">
+      <h3>変更①：学年が空のリードへの対応（新規追加）</h3>
+      <p>従来は学年が未入力のリードは一律 FALSE（対象外）でした。今回より、<strong>問い合わせ日から2年以内であれば有効リードとして扱う</strong>ルールを追加しました。</p>
+      <p style="margin-top:8px;font-size:13px;color:#888;">→ 127件が新たにメルマガ対象に</p>
+    </div>
+
+    <div class="status-card" style="margin-top:14px;">
+      <h3>変更②：年度ベース（3月またぎ）ロジックへ変更</h3>
+      <p>従来は問い合わせ日からの経過月数（ADDMONTHS）で判定していましたが、<strong>実際の学年変わりタイミングである3月を基準とした年度差</strong>で判定する方式に変更しました。学年の節目と判定ロジックが一致するため、より正確な有効リード抽出が可能になります。</p>
+    </div>
+
+    <div class="steps-card" style="margin-top:14px;">
+      <h3>学年別 有効条件（新ロジック）</h3>
+      <table>
+        <thead>
+          <tr><th>学年</th><th>有効条件（3月またぎ回数）</th><th>考え方</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>高校3年生</td><td>2回またぐまで</td><td>高3→既卒1年目まで</td></tr>
+          <tr><td>高校2年生</td><td>3回またぐまで</td><td>高2→高3→既卒1年目まで</td></tr>
+          <tr><td>高校1年生</td><td>4回またぐまで</td><td>高1→…→既卒1年目まで</td></tr>
+          <tr><td>中学3年生</td><td>5回またぐまで</td><td>中3→高1→…→既卒1年目まで</td></tr>
+          <tr><td>中学2年生 / 中学生</td><td>6回またぐまで</td><td>中2→…→既卒1年目まで</td></tr>
+          <tr><td>中学1年生</td><td>7回またぐまで</td><td>中1→…→既卒1年目まで</td></tr>
+          <tr><td>既卒</td><td>2回またぐまで</td><td>既卒1年目まで（高3と同等）</td></tr>
+          <tr><td>学年空</td><td>問い合わせ日から2年以内</td><td>新規追加ルール</td></tr>
+        </tbody>
+      </table>
+      <div class="notice" style="margin-top:14px;">
+        <p><strong>反映タイミング：</strong>数式項目の更新はSFDC上で即時完了済みです。Qanat連携（毎日02:30）が次回実行されると、リードALL配信グループに2,398件が反映されます。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 今後のアクション -->
+  <div class="section">
+    <div class="section-title">今後の対応事項</div>
+    <div class="done-list">
+      <div class="done-item">
+        <div class="done-icon orange">
+          <svg viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="#e67e22" stroke-width="1.5"/><path d="M6 3v3.5l2 1.5" stroke="#e67e22" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="done-text">
+          <strong>【クライアント対応】loohcs.co.jp のDNSにCNAMEレコードを追加</strong>
+          <span>期限：2026年6月29日。DNS管理画面（お名前.com等）でCNAMEを2件追加後、ご連絡ください。</span>
+        </div>
+      </div>
+      <div class="done-item">
+        <div class="done-icon">
+          <svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5l3 3 5-6" stroke="#009eaa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="done-text">
+          <strong>【自動反映】リードALL配信グループの件数更新</strong>
+          <span>本日深夜02:30の自動同期にて2,398件に更新されます。弊社にて確認します。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  © 2026 Caico — Loohcs志塾 技術対応レポート 2026-06-19
+</div>
+
+</body>
+</html>
